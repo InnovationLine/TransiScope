@@ -2,13 +2,13 @@
 
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PyPI](https://img.shields.io/pypi/v/transiscope.svg)](https://pypi.org/project/transiscope/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17762015.svg)](https://doi.org/10.5281/zenodo.17762015)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531446.svg)](https://doi.org/10.5281/zenodo.25531446)
 
 **An Interactive Open-Source Platform for Automated Detection and Analysis of Transient Events in Time-Lapse Microscopy**
 
-![1750010543782](image/README/1750010543782.png)
+![TransiScope v2.0.0 Interface](https://raw.githubusercontent.com/InnovationLine/TransiScope/main/image/README/transiscope_v2_gui.png)
 
-***A screenshot of the main TransiScope interface.***
+***A screenshot of the main TransiScope v2.0.0 interface.***
 
 ---
 
@@ -59,8 +59,8 @@ Download the pre-built installer for your operating system — **no Python insta
 
 | Platform | Download | Size | Status |
 |----------|----------|------|--------|
-| Windows | [TransiScope-Windows.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-Windows.zip) | ~240 MB | **Tested** |
-| macOS | [TransiScope-macOS.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-macOS.zip) | ~550 MB | Experimental |
+| Windows | [TransiScope-Windows.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-Windows.zip) | ~291 MB | **Tested** |
+| macOS | [TransiScope-macOS.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-macOS.zip) | ~261 MB | Experimental |
 
 **Windows:**
 1. Download and extract `TransiScope-Windows.zip`
@@ -175,4 +175,4 @@ This license permits free use, modification, and distribution of the software, p
 
 *TransiScope* is academic software. If you use it in your research, please cite it as follows:
 
-> Dasgupta, Rinki, & Das, Kaushik. (2026). *TransiScope* (Version 2.0.0) \[Software\]. Zenodo. https://doi.org/10.5281/zenodo.17762015
+> Dasgupta, Rinki, & Das, Kaushik. (2026). *TransiScope* (Version 2.0.0) \[Software\]. Zenodo. https://doi.org/10.5281/zenodo.25531446
