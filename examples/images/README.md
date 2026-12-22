@@ -1,45 +1,12 @@
-# Screenshot Directory
+# Tutorial Screenshots (TransiScope v2.0.0)
 
-This directory is for storing screenshots used in the example notebooks.
+Native high-DPI GUI screenshots embedded in [`comprehensive_analysis_guide.ipynb`](../comprehensive_analysis_guide.ipynb):
 
-## Recommended Screenshots
-
-For the comprehensive analysis guide, please add the following screenshots:
-
-1. **load_file_button.png** - Shows the "Load File" button location in the File Operations section
-2. **pixel_size_setting.png** - Shows where to set pixel size in the Preprocessing section
-3. **roi_drawing.png** - Example of drawing ROIs around cells in the viewer
-4. **auto_params.png** - Shows the "Auto-set Params from ROI" button and parameter fields
-5. **run_analysis.png** - Shows the green "Run Full Analysis" button
-6. **summary_plot.png** - Example summary plot showing event rates with error bars
-
-## How to Add Screenshots
-
-1. Take a screenshot of the relevant GUI section
-2. Crop to show only the necessary parts
-3. Save with the exact filename listed above in this directory
-4. In the notebook, uncomment the image reference lines
-
-## Tips for Good Screenshots
-
-- Use consistent window size
-- Highlight important buttons/areas with arrows or boxes if needed
-- Keep file sizes reasonable (< 500KB per image)
-- Use PNG format for best quality
-- Show some sample data loaded when possible
-
-## Example Directory Structure
-
-```
-examples/
-├── comprehensive_analysis_guide.ipynb
-├── usage_demo.ipynb
-└── images/
-    ├── README.md (this file)
-    ├── load_file_button.png
-    ├── pixel_size_setting.png
-    ├── roi_drawing.png
-    ├── auto_params.png
-    ├── run_analysis.png
-    └── summary_plot.png
-``` 
+- `01_file_calibration.png` — Section 1: File Operations & Calibration (editable FPS, pixel size, frame range, ROI CSV/PNG exports)
+- `02_drift_auto_roi_tracking.png` — Section 2: Drift Stabilization, Auto-ROIs & Tracking
+- `03_roi_drawing_preprocessing.png` — Section 3: ROI Drawing & Trace Preprocessing (local annulus background, ΔF/F₀, rolling F₀)
+- `04_gui_loaded_rois_tracked.png` — Full TransiScope v2.0.0 Napari window with stabilized stack, numbered active/BG ROIs, tracking trails, results table, and log
+- `05_event_detection_params.png` — Section 4: Event Detection Parameters (Global Consensus / Per-ROI Adaptive Auto-Set, nearest-padded 1D DoG, null-guarded Threshold, `ruptures` PELT Scission, strength-preserving NMS)
+- `06_trace_viewer_diagnostic.png` — Interactive Trace Viewer (Single-ROI Diagnostic view)
+- `07_trace_viewer_waterfall.png` — Interactive Trace Viewer (Multi-ROI Waterfall view)
+- `08_summary_plot_poisson_ci.png` — Summary Plot Dialog (normalized event rates with exact 95% Garwood Poisson CIs and active-ROI group Mean ± SEM)
