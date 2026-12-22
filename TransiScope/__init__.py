@@ -1,9 +1,6 @@
 # TransiScope/__init__.py
 """
-TransiScope: A Python GUI tool for transient event analysis in time-lapse microscopy.
+TransiScope: An Interactive Open-Source Platform for Automated Detection and
+Analysis of Transient Events in Time-Lapse Fluorescence Microscopy.
 """
-__version__ = "1.0.0"
-
-# You can selectively import key functions or classes here if needed
-# for easier access from the package level, e.g.:
-# from .gui_manager import main
+__version__ = "2.0.0"

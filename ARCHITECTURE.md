@@ -1,106 +1,49 @@
-# TransiScope - Architecture
+# TransiScope v2.0 — Architecture
 
-This document provides a high-level overview of the software architecture for TransiScope. It is intended for developers who wish to contribute to the project.
+This document provides an overview of the modular two-stage architecture of TransiScope v2.0 (`npe2` Napari plugin + standalone CLI).
 
-## Core Components
+## Core Layers
 
-The application is divided into three logical layers:
+1. **User Interface & Napari Plugin Layer (`napari.yaml`, `gui_manager.py`)**: Dockable Qt control widget inside Napari, interactive `TraceViewerDialog` ($F(t)$, $F_0(t)$, $\Delta F/F_0(t)$, DoG), `SummaryPlotDialog` (Garwood 95% Poisson CI & multi-ROI SEM), bidirectional Napari `Shapes` and `Tracks` layer synchronization, and `@thread_worker` background execution.
+2. **Spatial 2D+T & Media Layer (`io_operations.py`, `registration.py`, `tracking.py`, `roi_handler.py`)**: Single-pass greyscale video streaming (`.avi`, `.mov`, `.mp4`, `.mkv`, `.m4v`), lazy memory-mapped TIFF stacks, subpixel phase cross-correlation drift stabilization, 2D DoG active-ROI detection, Hungarian frame-by-frame spot/ROI tracking, and vectorized ROI + local concentric annulus background trace extraction.
+3. **Temporal 1D Event & Validation Layer (`analysis_processor.py`, `utilities.py`, `simulation.py`, `validation.py`)**: Rolling-percentile $F_0(t)$ and $\Delta F/F_0(t)$ detrending, dual noise-calibrated Auto-Set (Global Consensus vs. Per-ROI Adaptive), `mode='nearest'` 1D DoG, null-guarded Otsu/MAD-Z thresholding, `ruptures` PELT Scission step detection, strength-preserving temporal NMS, IEI burst statistics, synthetic trace/movie simulation, and Hungarian ground-truth benchmarking.
 
-1.  **User Interface Layer:** Built with `napari` and `PyQt5`. This layer is responsible for all visual elements, user interaction, and event handling.
-2.  **Application Logic Layer:** Pure Python modules that handle the core scientific and data processing tasks.
-3.  **External Libraries:** The underlying open-source libraries that provide the foundational tools for image processing, numerical analysis, and data handling.
-
-## Architecture Diagram
-
-The diagram below illustrates the relationships and data flow between the major components of the application.
+## Architecture & Data-Flow Diagram
 
 ```mermaid
 graph TD
-    subgraph UserInterface[User Interface Layer]
-        NapariCore[Napari Viewer & Event Loop]
-        GUI_Controls["TransiScopeGUI Dock Widget (gui_manager.py)"]
-        LogDisplayWidget["QTextEdit for Logs (in GUI_Controls)"]
-        ROI_ShapesLayer[Napari Shapes Layer for ROIs]
+    subgraph UI["User Interface & Napari Plugin Layer"]
+        NapariCore["Napari Viewer + npe2 Manifest (napari.yaml)"]
+        GUI["TransiScopeGUI Dock Widget (gui_manager.py)"]
+        ShapesTracks["Napari Shapes & Tracks Layers"]
+        Dialogs["TraceViewerDialog & SummaryPlotDialog"]
     end
 
-    subgraph ApplicationLogic[Application Logic Layer]
-        IO_Module["IO Operations (io_operations.py)"]
-        ROI_Module["ROI Handler (roi_handler.py)"]
-        Analysis_Module["Analysis Processor (analysis_processor.py)"]
-        Utils_Module["Utilities (utilities.py)"]
+    subgraph Spatial["Stage 1: 2D+T Spatial Image Layer"]
+        IO["Media I/O & Exports (io_operations.py)"]
+        Reg["Subpixel Drift Stabilization (registration.py)"]
+        Track["2D DoG Auto-ROIs & Hungarian Tracking (tracking.py)"]
+        ROIMgr["Vectorized ROI + Local Annulus BG + dF/F0 (roi_handler.py)"]
     end
 
-    subgraph ExternalLibraries[External Libraries & Backend]
-        OpenCV["OpenCV (cv2)"]
-        Tifffile[Tifffile]
-        ScikitImage[Scikit-Image]
-        NumPy[NumPy]
-        SciPy[SciPy]
-        Shapely["Shapely (for ROI area)"]
-        Ruptures["Ruptures (for Scisson-like)"]
-        PythonLogging[Python Logging System]
+    subgraph Temporal["Stage 2: 1D Temporal Inference & Validation Layer"]
+        Proc["DoG / Otsu-MAD / PELT Scission / NMS (analysis_processor.py)"]
+        Utils["Garwood Poisson CI, Group SEM & Logging (utilities.py)"]
+        Val["Synthetic 1D & 2D+T Ground-Truth Suite (simulation.py, validation.py)"]
     end
 
-    %% UI Interactions
-    NapariCore --> GUI_Controls{Manages/Displays};
-    GUI_Controls -- Interacts with/Manages --> ROI_ShapesLayer;
-    GUI_Controls -- Triggers Actions in --> IO_Module;
-    GUI_Controls -- Triggers Actions in --> Analysis_Module;
-    GUI_Controls -- Uses Config from --> ROI_Module;
-    GUI_Controls -- Displays Image Data from --> NapariCore;  
-
-    %% Logging Flow
-    Utils_Module -- Configures --> PythonLogging;
-    IO_Module -- Sends Logs to --> PythonLogging;
-    Analysis_Module -- Sends Logs to --> PythonLogging;
-    ROI_Module -- Sends Logs to --> PythonLogging;
-    GUI_Controls -- Sends Logs to --> PythonLogging;
-    PythonLogging -- "QtLogHandler (via GUI_Controls)" --> LogDisplayWidget;
-
-    %% Application Logic Dependencies
-    IO_Module -- Uses --> OpenCV;
-    IO_Module -- Uses --> Tifffile;
-    IO_Module -- Uses --> NumPy;
-
-    ROI_Module -- Uses --> NumPy;
-    ROI_Module -- Uses --> Shapely;
-
-    Analysis_Module -- Uses --> NumPy;
-    Analysis_Module -- Uses --> SciPy;
-    Analysis_Module -- Uses --> ScikitImage;
-    Analysis_Module -- Uses --> Ruptures;
-    Analysis_Module -- Processes data from --> ROI_Module;
-  
-
-    %% Data Flow (Conceptual)
-    IO_Module -- Provides Image Data & Metadata --> GUI_Controls;
-    GUI_Controls -- Image Data Displayed in --> NapariCore;
-    ROI_ShapesLayer -- Defines Regions on Image Data in --> NapariCore;
-    ROI_ShapesLayer -- Vertex Data sent to --> ROI_Module;
-    ROI_Module -- Provides ROI Masks & Intensity Traces to --> Analysis_Module;
-    Analysis_Module -- Generates Event Data --> GUI_Controls;
-
-    %% Style
-    classDef ui fill:#D6EAF8,stroke:#5DADE2,stroke-width:2px;
-    classDef appLogic fill:#D1F2EB,stroke:#48C9B0,stroke-width:2px;
-    classDef extLib fill:#FCF3CF,stroke:#F7DC6F,stroke-width:2px;
-
-    class UserInterface,NapariCore,GUI_Controls,LogDisplayWidget,ROI_ShapesLayer ui;
-    class ApplicationLogic,IO_Module,ROI_Module,Analysis_Module,Utils_Module appLogic;
-    class ExternalLibraries,OpenCV,Tifffile,ScikitImage,NumPy,SciPy,Shapely,Ruptures,PythonLogging extLib;
+    NapariCore --> GUI
+    GUI <--> ShapesTracks
+    GUI --> Dialogs
+    GUI --> IO
+    IO --> Reg
+    Reg --> Track
+    Track --> ROIMgr
+    ShapesTracks <--> ROIMgr
+    ROIMgr --> Proc
+    Proc --> Utils
+    Proc --> Dialogs
+    Val --> Reg
+    Val --> Track
+    Val --> Proc
 ```
-
-### Explanation of Layers
-
-*   **User Interface Layer:**
-    *   **Napari Viewer & Event Loop:** The core engine from Napari that handles image display, windowing, and the main event processing.
-    *   **TransiScopeGUI Dock Widget:** The custom Qt widget (`gui_manager.py`) containing all buttons, input fields, and results tables, which is docked into the Napari viewer.
-    *   **Napari Shapes Layer for ROIs:** A specialized Napari layer used for drawing and managing Regions of Interest directly on the image.
-
-*   **Application Logic Layer:** These are the core, non-visual Python modules.
-    *   **IO Operations (`io_operations.py`):** Handles loading media files and data export.
-    *   **ROI Handler (`roi_handler.py`):** Manages ROI data (vertices, masks, area calculations) and extracts intensity traces.
-    *   **Analysis Processor (`analysis_processor.py`):** Contains the scientific algorithms for event detection (threshold, DoG, Scisson-like), filtering, and normalization.
-
-*   **External Libraries & Backend:**
-    *   These are the third-party libraries your application relies on for specific tasks like image reading, numerical operations, and scientific calculations. 

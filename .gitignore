@@ -1,4 +1,4 @@
-pycache/
+__pycache__/
 *.py[cod]
 *$py.class
 *.so
@@ -22,12 +22,17 @@ var/
 .idea/
 *.swp
 *.swo
+*.bkp
+*.dtmp
+.$*
 
 data/*.avi
 data/*.tif
 
 output/
 results/
+benchmarks/results/
+benchmarks/manuscript_figures/
 
 .coverage
 coverage.xml
@@ -47,5 +52,10 @@ setup_organization.md
 JOSS_CHECKLIST.md
 IMPLEMENTATION_SUMMARY.md
 NEXT_STEPS.md
+MAF_REVIEW_AND_SOLUTION_BLUEPRINT.md
+MANUAL_TESTING_AND_REVIEW_PLAYBOOK.md
+RELEASE_AND_PUBLISHING_PLAYBOOK_V2.md
+important.txt
+local_reviews/
 launch_transiscope.py
 *.spec

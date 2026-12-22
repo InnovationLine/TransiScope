@@ -61,8 +61,8 @@ Here's a guide on how a general user would typically use the `TransiScope` GUI t
      * If Otsu: Check the "Use Otsu" checkbox.
    * **DoG Detection (Difference of Gaussians):**
      * If enabling, set "DoG Sigma 1" (smaller blur), "DoG Sigma 2" (larger blur), and "DoG Min Prominence" (how much a peak must stand out to be considered an event). These parameters tune the sensitivity to events of certain durations/strengths.
-   * **Scisson-like Detection:**
-     * If enabling, set the "Scisson Penalty" (or other relevant parameters for the specific algorithm). This parameter is often critical and requires careful tuning based on your data.
+   * **Scission Step/Plateau Detection (PELT):**
+     * Enable Scission detection to identify step-like or plateau transitions using Pruned Exact Linear Time (`ruptures` PELT) with noise-calibrated BIC penalty $\beta = c \cdot \hat{\sigma}^2 \ln T$ (or manual penalty override).
 3. **Post-processing:**
    * Set the **"Min Event Separation"** (in seconds). This helps filter out duplicate detections of the same biological event that might occur very close in time.
 
@@ -94,6 +94,6 @@ Here's a guide on how a general user would typically use the `TransiScope` GUI t
 **Troubleshooting/Tips for the User:**
 
 * **Read the Log:** The "Log" display is your friend! It will show what the software is doing and any issues it encounters.
-* **Parameter Tuning:** Event detection is highly dependent on parameters. You will likely need to experiment with different threshold values, DoG sigmas/prominence, and Scisson penalties to get meaningful results for  *your specific data* . Analyze a small, representative dataset first to optimize parameters.
+* **Parameter Tuning:** Use **Auto-Set DoG Params** (in Global Consensus or Per-ROI Adaptive mode) for objective initialization, then inspect the **Interactive Trace Viewer** ($F(t)$, $\Delta F/F_0(t)$, DoG) to verify threshold, DoG prominence, and Scission PELT penalty settings on your dataset.
 * **Start Simple:** Try one detection method at a time to understand its behavior before enabling all of them.
 * **ROI Quality:** Draw ROIs carefully to accurately delineate your cells. The area of the ROI directly affects the normalized event rate.

@@ -1,0 +1,12 @@
+name: TransiScope
+display_name: TransiScope
+visibility: public
+categories: ["Image Processing", "Measurement", "Registration", "Visualization"]
+contributions:
+  commands:
+    - id: TransiScope.make_widget
+      python_name: TransiScope.gui_manager:create_transiscope_widget
+      title: Open TransiScope Event Analyzer
+  widgets:
+    - command: TransiScope.make_widget
+      display_name: TransiScope Controls

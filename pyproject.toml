@@ -4,41 +4,58 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "TransiScope"
-version = "1.0.0"
+version = "2.0.0"
 authors = [
   { name="Rinki Dasgupta", email="rinkidsgpt@gmail.com" },
   { name="Kaushik Das", email="kaushik.k.das@gmail.com" },
 ]
-description = "A user-friendly tool for automated detection and analysis of transient events in time-lapse microscopy."
+description = "An interactive Napari plugin and desktop application for drift-stabilized, ROI-tracked detection and analysis of transient fluorescence events in time-lapse microscopy."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
+    "Framework :: napari",
     "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Image Processing",
 ]
 dependencies = [
     "numpy",
     "scipy",
-    "opencv-python-headless", # For AVI reading and basic image ops
-    "tifffile",             # For multi-TIFF writing
-    "scikit-image",         # For DoG, Otsu, etc.
-    "napari[all]",          # For the GUI, [all] pulls in qtpy bindings
-    "shapely",              # For ROI area calculation (optional, but good)
-    "ruptures",             # For Scisson-like analysis (optional, for future integration)
-    "matplotlib",           # For plotting and visualization
-    # "bnp-step",           # If you choose to use this for Scisson-like
+    "opencv-python-headless",
+    "imageio-ffmpeg",
+    "tifffile",
+    "scikit-image",
+    "napari[all]",
+    "npe2",
+    "shapely",
+    "ruptures",
+    "matplotlib",
+    "dask",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-qt",
+    "pytest-cov",
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/InnovationLine/TransiScope" 
-"Bug Tracker" = "https://github.com/InnovationLine/TransiScope/issues" 
+"Homepage" = "https://github.com/InnovationLine/TransiScope"
+"Bug Tracker" = "https://github.com/InnovationLine/TransiScope/issues"
 
 [project.scripts]
 transiscope = "TransiScope.gui_manager:main"
 
+[project.entry-points."napari.manifest"]
+transiscope = "TransiScope:napari.yaml"
+
 [tool.setuptools]
 packages = ["TransiScope"]
+
+[tool.setuptools.package-data]
+TransiScope = ["napari.yaml"]

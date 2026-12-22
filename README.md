@@ -43,14 +43,13 @@ TransiScope makes sophisticated event detection accessible to biologists without
 
 ## Key Features
 
-- **Versatile Data Import:** Load time-lapse microscopy data from both `.avi` video files and multi-page `.tif`/`.tiff` image stacks.
-- **Interactive ROI Drawing:** Easily draw, manage, and analyze multiple Regions of Interest (ROIs) on your data using Napari's intuitive tools.
-- **Advanced Event Detection:** Utilize multiple algorithms for event detection, including:
-  - **Threshold-based:** Simple and effective for clear signals.
-  - **Difference of Gaussians (DoG):** Robustly detects blob-like features and transient intensity peaks.
-  - **Scisson-like (Step Detection):** (In development) For analyzing step-like changes in intensity.
-- **Automated Analysis & Export:** Automatically calculate normalized event rates (events/sec/µm²) and export detailed event data and ROI coordinates to CSV for further analysis.
-- **Integrated Plotting:** Instantly visualize analysis results with built-in plotting for event rates and intensity traces.
+- **Versatile, Memory-Efficient Data Import:** Load `.avi`, `.mov`, `.mp4`, `.mkv`, `.m4v` videos (single-pass greyscale) and multi-page / OME `.tif`/`.tiff` stacks (lazy memory-mapped for large recordings), with user-editable FPS, pixel size ($\mu\text{m/pixel}$), and frame-range selection.
+- **Drift Stabilization & Frame-by-Frame ROI Tracking:** Subpixel phase cross-correlation video stabilization (`registration.py`), automated 2D DoG active-ROI discovery, bidirectional Napari `Shapes` add/edit/delete sync, and Hungarian frame-by-frame spot/ROI tracking (`tracking.py`) with local concentric annulus background subtraction.
+- **Multi-Detector Temporal Event Engine (`mode='nearest'`):**
+  - **1D Difference of Gaussians (DoG):** Detects transient intensity peaks with FWHM duration bounds and dual noise-calibrated **Global Consensus** or **Per-ROI Adaptive** parameter estimation.
+  - **Detrended Threshold Detection:** Supports null-guarded Otsu, robust MAD-Z, and manual thresholds with configurable min/max duration bounds.
+  - **Scission Step/Plateau Detection (`ruptures` PELT):** Penalized piecewise-constant change-point detection ($\beta = c\hat{\sigma}^2\ln T$) for step and plateau transitions.
+- **Interactive Trace Viewer & Statistical Rigor:** Inspect $F(t)$, $F_0(t)$, $\Delta F/F_0(t)$, and DoG traces with shaded events, export Event CSV, ROI Summary CSV (including 0-event negative controls), Time-Traces CSV, annotated ROI maps, and exact Garwood 95% Poisson confidence intervals vs. multi-ROI group SEM.
 
 ## Installation
 
@@ -60,8 +59,8 @@ Download the pre-built installer for your operating system — **no Python insta
 
 | Platform | Download | Size | Status |
 |----------|----------|------|--------|
-| Windows | [TransiScope-Windows.zip](https://github.com/InnovationLine/TransiScope/releases/download/v1.0.0/TransiScope-Windows.zip) | ~235 MB | **Tested** |
-| macOS | [TransiScope-macOS.zip](https://github.com/InnovationLine/TransiScope/releases/download/v1.0.0/TransiScope-macOS.zip) | ~548 MB | Experimental |
+| Windows | [TransiScope-Windows.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-Windows.zip) | ~240 MB | **Tested** |
+| macOS | [TransiScope-macOS.zip](https://github.com/InnovationLine/TransiScope/releases/download/v2.0.0/TransiScope-macOS.zip) | ~550 MB | Experimental |
 
 **Windows:**
 1. Download and extract `TransiScope-Windows.zip`
@@ -176,4 +175,4 @@ This license permits free use, modification, and distribution of the software, p
 
 *TransiScope* is academic software. If you use it in your research, please cite it as follows:
 
-> Dasgupta, Rinki, & Das, Kaushik. (2025). *TransiScope* (Version 1.0.0) \[Software\]. Zenodo. https://doi.org/10.5281/zenodo.17762015
+> Dasgupta, Rinki, & Das, Kaushik. (2026). *TransiScope* (Version 2.0.0) \[Software\]. Zenodo. https://doi.org/10.5281/zenodo.17762015
